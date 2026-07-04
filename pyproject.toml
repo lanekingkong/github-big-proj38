@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillnexus"
+version = "1.0.0"
+description = "Universal AI Skill Protocol, Marketplace & Runtime — write once, run on any AI agent platform"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "lanekingkong", email = "lanekingkong@github.com"}
+]
+keywords = ["ai", "agent", "skills", "llm", "claude", "gpt", "orchestration", "memory"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "httpx>=0.24",
+    "rich>=13.0",
+    "typer>=0.9",
+    "typing-extensions>=4.8",
+    "chromadb>=0.4",
+    "numpy>=1.24",
+    "sentence-transformers>=2.2",
+    "tokenizers>=0.15",
+    "tiktoken>=0.5",
+    "aiofiles>=23.0",
+    "watchfiles>=0.20",
+    "sqlalchemy>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1",
+    "mypy>=1.0",
+]
+all = [
+    "qdrant-client>=1.7",
+    "psycopg2-binary>=2.9",
+    "pgvector>=0.2",
+]
+
+[project.scripts]
+skillnexus = "skillnexus.cli.main:app"
+skillforge = "skillnexus.cli.skillforge:app"
+
+[project.urls]
+Homepage = "https://github.com/lanekingkong/skillnexus"
+Documentation = "https://github.com/lanekingkong/skillnexus/docs"
+Repository = "https://github.com/lanekingkong/skillnexus.git"
+Issues = "https://github.com/lanekingkong/skillnexus/issues"
+
+[tool.setuptools.packages.find]
+include = ["skillnexus*"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

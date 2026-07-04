@@ -1,0 +1,64 @@
+# Meeting Summarizer Skill
+# USF v1.0
+
+spec_version: "1.0"
+name: "meeting-summarizer"
+title: "Meeting Summarizer"
+description: >
+  Convert meeting transcripts and notes into structured summaries with
+  action items, decisions, and follow-ups. Supports multiple meeting
+  formats and output styles.
+category: productivity
+tags: ["meetings", "notes", "summarization", "actions", "productivity"]
+
+inputs:
+  - name: transcript
+    type: string
+    description: "Meeting transcript or notes"
+    required: true
+  - name: meeting_type
+    type: string
+    description: "Type: standup, sprint-review, planning, brainstorming, general"
+    required: false
+    default: "general"
+  - name: participants
+    type: array
+    description: "List of participants"
+    required: false
+  - name: duration_minutes
+    type: number
+    description: "Meeting duration in minutes"
+    required: false
+
+outputs:
+  format: markdown
+  description: "Structured meeting summary with action items"
+
+prompt_template: |
+  Summarize the following {meeting_type} meeting transcript.
+
+  Participants: {participants}
+  Duration: {duration_minutes} minutes
+
+  Transcript:
+  ```
+  {transcript}
+  ```
+
+  Generate:
+  1. **Executive Summary** (2-3 sentences)
+  2. **Key Discussion Points** (bullet list)
+  3. **Decisions Made** (numbered list with rationale)
+  4. **Action Items** (table: owner, task, deadline, priority)
+  5. **Open Questions** (items needing follow-up)
+  6. **Next Meeting**: Suggested agenda items and recommended date
+
+system_prompt: |
+  You are an executive assistant skilled at distilling meetings into
+  actionable summaries. Be concise, objective, and action-oriented.
+  Track who said what and flag any unresolved items.
+
+metadata:
+  author: "SkillNexus Community"
+  version: "1.0.0"
+  license: "MIT"

@@ -1,0 +1,88 @@
+# Code Review Skill
+# USF v1.0
+
+spec_version: "1.0"
+name: "code-review"
+title: "Automated Code Review"
+description: >
+  Perform automated code review analyzing code quality, security vulnerabilities,
+  performance issues, and adherence to best practices. Provides actionable
+  recommendations for improvement.
+category: development
+tags: ["code-review", "quality", "security", "best-practices", "refactoring"]
+
+inputs:
+  - name: code
+    type: string
+    description: "The code to review"
+    required: true
+  - name: language
+    type: string
+    description: "Programming language (python, javascript, rust, go, etc.)"
+    required: true
+  - name: focus_areas
+    type: array
+    description: "Areas to focus on: security, performance, readability, testing"
+    required: false
+    default: ["security", "performance", "readability", "testing"]
+  - name: style_guide
+    type: string
+    description: "Specific style guide to follow (pep8, airbnb, google, etc.)"
+    required: false
+    default: "pep8"
+
+outputs:
+  format: markdown
+  description: "Structured code review report"
+
+prompt_template: |
+  Review the following {language} code with focus on {focus_areas}:
+
+  ```{language}
+  {code}
+  ```
+
+  Follow the {style_guide} style guide. Provide:
+
+  1. **Overall Assessment** (1-2 sentences)
+  2. **Issues Found** (ordered by severity):
+     - 🔴 Critical: Security vulnerabilities, data loss risks
+     - 🟡 Warning: Performance issues, deprecated APIs
+     - 🔵 Suggestion: Style improvements, best practices
+  3. **Refactored Version** of the code
+  4. **Learning Resources** for improvements
+
+system_prompt: |
+  You are a senior software engineer conducting a thorough code review.
+  Be precise, actionable, and constructive. Always provide specific line
+  references and code examples for fixes.
+
+examples:
+  - name: "Review Python function"
+    description: "Review a simple Python function"
+    inputs:
+      code: |
+        def process_data(data):
+            result = []
+            for i in range(len(data)):
+                if data[i] > 0:
+                    result.append(data[i] * 2)
+            return result
+      language: "python"
+      focus_areas: ["performance", "readability"]
+      style_guide: "pep8"
+
+  - name: "Security review"
+    description: "Review for security issues"
+    inputs:
+      code: |
+        query = "SELECT * FROM users WHERE username = '" + username + "'"
+        cursor.execute(query)
+      language: "python"
+      focus_areas: ["security"]
+      style_guide: "pep8"
+
+metadata:
+  author: "SkillNexus Community"
+  version: "1.0.0"
+  license: "MIT"

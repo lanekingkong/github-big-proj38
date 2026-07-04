@@ -1,0 +1,63 @@
+# Document Generator Skill
+# USF v1.0
+
+spec_version: "1.0"
+name: "doc-generator"
+title: "Documentation Generator"
+description: >
+  Automatically generate comprehensive documentation from source code,
+  API definitions, data schemas, and project configurations. Supports
+  multiple output formats and documentation styles.
+category: documentation
+tags: ["docs", "api-docs", "code-docs", "markdown", "openapi"]
+
+inputs:
+  - name: source
+    type: string
+    description: "Source code or API specification to document"
+    required: true
+  - name: source_type
+    type: string
+    description: "Type of source: code, api, schema, config"
+    required: false
+    default: "code"
+  - name: format
+    type: string
+    description: "Output format: markdown, html, restructuredtext"
+    required: false
+    default: "markdown"
+  - name: doc_style
+    type: string
+    description: "Documentation style: jsdoc, sphinx, godoc, javadoc"
+    required: false
+    default: "sphinx"
+
+outputs:
+  format: markdown
+  description: "Generated documentation"
+
+prompt_template: |
+  Generate {doc_style}-style {format} documentation for the following {source_type}:
+
+  ```
+  {source}
+  ```
+
+  Include:
+  1. **Overview**: What this code/module does
+  2. **Installation/Setup**: How to get started
+  3. **API Reference**: All public interfaces, parameters, return types
+  4. **Usage Examples**: Realistic code examples
+  5. **Configuration Options**: All available settings
+  6. **Error Handling**: Common errors and solutions
+  7. **Dependencies**: Required and optional dependencies
+
+system_prompt: |
+  You are a technical documentation expert. Write clear, concise, and
+  accurate documentation that helps developers understand and use the code.
+  Include code examples, parameter tables, and API signatures.
+
+metadata:
+  author: "SkillNexus Community"
+  version: "1.0.0"
+  license: "MIT"

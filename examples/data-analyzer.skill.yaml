@@ -1,0 +1,62 @@
+# Data Analyzer Skill
+# USF v1.0
+
+spec_version: "1.0"
+name: "data-analyzer"
+title: "Data Analyzer"
+description: >
+  Analyze structured and unstructured data, generate statistical summaries,
+  identify patterns and anomalies, and produce comprehensive data reports.
+category: data_science
+tags: ["data-analysis", "statistics", "visualization", "insights", "reporting"]
+
+inputs:
+  - name: data
+    type: string
+    description: "The dataset to analyze (CSV, JSON, or inline data)"
+    required: true
+  - name: analysis_type
+    type: string
+    description: "Type of analysis: descriptive, predictive, anomaly, correlation, time-series"
+    required: false
+    default: "descriptive"
+  - name: target_column
+    type: string
+    description: "Target column for analysis (if applicable)"
+    required: false
+  - name: format
+    type: string
+    description: "Input data format: csv, json, inline"
+    required: false
+    default: "csv"
+
+outputs:
+  format: markdown
+  description: "Comprehensive data analysis report with statistics and recommendations"
+
+prompt_template: |
+  Analyze the following {format} dataset using {analysis_type} analysis:
+
+  ```
+  {data}
+  ```
+
+  {target_column}
+  Provide a comprehensive analysis:
+
+  1. **Data Summary**: Row count, column types, missing values
+  2. **Key Statistics**: Mean, median, mode, standard deviation, quartiles
+  3. **Patterns Identified**: Correlations, clusters, trends
+  4. **Anomalies**: Outliers and unexpected patterns
+  5. **Visualization Descriptions**: Suggested charts and what they'd show
+  6. **Actionable Insights**: What decisions can be made from this data
+
+system_prompt: |
+  You are a senior data scientist. Provide rigorous, statistically sound analysis.
+  Always include confidence levels and caveats. Present findings clearly for
+  both technical and non-technical audiences.
+
+metadata:
+  author: "SkillNexus Community"
+  version: "1.0.0"
+  license: "MIT"
